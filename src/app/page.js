@@ -1,6 +1,7 @@
-import Headersection from './components/HeaderSection';
-import InternshipCategory from './components/InternshipCategory.js';
-import MentorSection from './components/MenotrSection';
+import Headersection from './components/Home/HeaderSection';
+import InternshipCategory from './components/Home/InternshipCategory.js';
+import MentorSection from './components/Home/MenotrSection';
+import WhyChooseUs from './components/Home/whychooseus';
 import Contact from './contact/page'
 export default function Home() {
   return (
@@ -8,6 +9,7 @@ export default function Home() {
     <Headersection/>
     <InternshipCategory/>
     <MentorSection/>
+    <WhyChooseUs/>
     <Contact/>
     </div>
   );
