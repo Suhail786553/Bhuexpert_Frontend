@@ -6,17 +6,17 @@ import { Card, CardContent, Typography } from "@mui/material";
 const internships = [
   {
     icon: <FaLaptopCode size={40} className="text-blue-500 mx-auto" />,
-    title: "Software Development",
+    title: "Web Development",
     description: "Build real-world projects with top mentors.",
   },
   {
     icon: <FaBuilding size={40} className="text-blue-500 mx-auto" />,
-    title: "Corporate Internships",
+    title: "Software Development",
     description: "Experience industry workflows & methodologies.",
   },
   {
     icon: <FaRocket size={40} className="text-blue-500 mx-auto" />,
-    title: "AI/ML & Cloud Computing",
+    title: "AI/ML",
     description: "Work on cutting-edge tech projects.",
   },
   {

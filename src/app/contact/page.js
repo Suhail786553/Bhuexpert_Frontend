@@ -64,9 +64,9 @@ const ContactForm = () => {
 
   return (
     <section className="p-10 bg-white">
-      <h3 className="text-xl font-bold text-center text-gray-900">
+      <h1 className="text-2xl font-bold text-center text-gray-900">
         Get in Touch
-      </h3>
+      </h1>
 
       <div className="flex flex-col md:flex-row justify-center items-center mt-10 max-w-6xl mx-auto gap-10">
         {/* Left Side Content */}
