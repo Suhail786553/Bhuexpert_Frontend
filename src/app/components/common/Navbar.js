@@ -2,76 +2,105 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
-// import image from '../../../public/Logo_New.png';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
+  // Optional: Add scroll detection for navbar style
   useEffect(() => {
-    const scriptModule = document.createElement("script");
-    scriptModule.type = "module";
-    scriptModule.src = "https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.esm.js";
-
-    const scriptNoModule = document.createElement("script");
-    scriptNoModule.noModule = true;
-    scriptNoModule.src = "https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.js";
-
-    document.body.appendChild(scriptModule);
-    document.body.appendChild(scriptNoModule);
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <nav className="fixed top-0 left-0 w-full bg-white text-black shadow-[0_4px_6px_rgba(74,144,226,0.4)] z-50">
-      <div className="container mx-auto flex justify-between items-center px-40 py-4">
-        {/* Logo */}
-        <img src='/Logo_New.png' alt="AtlanAI" className="text-2xl font-bold" style={{height:"60px",width:"70px"}} />
-        {/* Desktop Menu */}
-        <div className="hidden md:flex gap-6">
-          <Link href="/" className="px-4 py-2 text-black font-semibold hover:text-blue-600 transition">Home</Link>
-          <Link href="/internships" className="px-4 py-2 text-black font-semibold hover:text-blue-600 transition">Internships</Link>
-          <Link href="/apply" className="px-4 py-2 text-black font-semibold hover:text-blue-600 transition">Apply Now</Link>
-          <Link href="/mentors" className="px-4 py-2 text-black font-semibold hover:text-blue-600 transition">Mentors</Link>
-          <Link href="/contact" className="px-4 py-2 text-black font-semibold hover:text-blue-600 transition">Contact</Link>
-
-          {/* Enroll Button with Working Gradient */}
-          <Link
-            href="/auth/login"
-            className="ml-4 flex items-center px-6 py-2 rounded-full transition shadow-md gap-2 
-            bg-gradient-to-r from-blue-600 to-blue-300 hover:from-[#004ecb] hover:to-[#357ab7] text-white font-medium"
-          >
-            <span>Login</span>
-            <ion-icon name="arrow-forward-outline" class="text-xl"></ion-icon>
+    <nav className={`fixed top-0 left-0 w-full bg-white ${isScrolled ? 'shadow-lg' : 'shadow-md'} z-50 transition-shadow`}>
+      <div className="container mx-auto px-4 sm:px-6 lg:px-44">
+        <div className="flex justify-between items-center h-16">
+          {/* Logo - Left aligned */}
+          <Link href="/" className="flex-shrink-0">
+            <img 
+              src='/Logo_New.png' 
+              alt="AtlanAI" 
+              className="h-12 w-auto md:h-16 transition-all duration-300"
+            />
           </Link>
+
+          {/* Desktop Menu - Right aligned */}
+          <div className="hidden md:flex items-center space-x-6">
+            <NavLink href="/">Home</NavLink>
+            <NavLink href="/internships">Internships</NavLink>
+            <NavLink href="/apply">Apply Now</NavLink>
+            <NavLink href="/mentors">Mentors</NavLink>
+            <NavLink href="/contact">Contact</NavLink>
+            
+            <Link
+              href="/auth/login"
+              className="ml-4 px-6 py-2 rounded-full bg-gradient-to-r from-blue-600 to-blue-400 hover:from-blue-700 hover:to-blue-500 text-white font-medium flex items-center gap-2 transition-all shadow-md hover:shadow-lg"
+            >
+              Login
+              <span className="text-lg">→</span>
+            </Link>
+          </div>
+
+          {/* Mobile Menu Button - Right aligned */}
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            {isOpen ? (
+              <X className="h-6 w-6" />
+            ) : (
+              <Menu className="h-6 w-6" />
+            )}
+          </button>
         </div>
 
-        {/* Mobile Menu Button */}
-        <button className="md:hidden text-black" onClick={() => setIsOpen(!isOpen)}>
-          {isOpen ? <X size={28} /> : <Menu size={28} />}
-        </button>
-      </div>
-
-      {/* Mobile Menu with Smooth Animation */}
-      <div
-        className={`md:hidden flex flex-col items-center bg-white shadow-lg absolute w-full transition-all duration-300 ease-in-out ${
-          isOpen ? "top-16 opacity-100" : "-top-[300px] opacity-0"
-        }`}
-      >
-        <Link href="/" className="px-4 py-3 w-full text-center font-semibold hover:bg-gray-100 transition">Home</Link>
-        <Link href="/internships" className="px-4 py-3 w-full text-center font-semibold hover:bg-gray-100 transition">Internships</Link>
-        <Link href="/apply" className="px-4 py-3 w-full text-center font-semibold hover:bg-gray-100 transition">Apply Now</Link>
-        <Link href="/mentors" className="px-4 py-3 w-full text-center font-semibold hover:bg-gray-100 transition">Mentors</Link>
-        <Link href="/contact" className="px-4 py-3 w-full text-center font-semibold hover:bg-gray-100 transition">Contact</Link>
-
-        {/* Login Button in Mobile Menu with Gradient */}
-        <Link
-          href="/login"
-          className="mt-2 mb-4 flex items-center px-6 py-2 rounded-full transition shadow-md gap-2 
-          bg-gradient-to-r from-[#0062ff] to-[#4a90e2] hover:from-[#004ecb] hover:to-[#357ab7] text-white font-medium"
-        >
-          <span>Login</span>
-          <ion-icon name="arrow-forward-outline" class="text-xl"></ion-icon>
-        </Link>
+        {/* Mobile Menu */}
+        <div className={`md:hidden ${isOpen ? 'block' : 'hidden'} pb-4`}>
+          <div className="px-2 pt-2 space-y-1">
+            <MobileNavLink href="/" onClick={() => setIsOpen(false)}>Home</MobileNavLink>
+            <MobileNavLink href="/internships" onClick={() => setIsOpen(false)}>Internships</MobileNavLink>
+            <MobileNavLink href="/apply" onClick={() => setIsOpen(false)}>Apply Now</MobileNavLink>
+            <MobileNavLink href="/mentors" onClick={() => setIsOpen(false)}>Mentors</MobileNavLink>
+            <MobileNavLink href="/contact" onClick={() => setIsOpen(false)}>Contact</MobileNavLink>
+            
+            <Link
+              href="/auth/login"
+              className="mt-2 block px-4 py-2 text-center rounded-full bg-gradient-to-r from-blue-600 to-blue-400 text-white font-medium hover:from-blue-700 hover:to-blue-500 transition-all"
+              onClick={() => setIsOpen(false)}
+            >
+              Login
+            </Link>
+          </div>
+        </div>
       </div>
     </nav>
   );
 }
+
+// Reusable NavLink component for desktop
+const NavLink = ({ href, children }) => (
+  <Link
+    href={href}
+    className="px-3 py-2 text-gray-700 hover:text-blue-600 font-medium transition-colors relative
+               after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] 
+               after:bg-blue-600 after:transition-all hover:after:w-full"
+  >
+    {children}
+  </Link>
+);
+
+// Reusable MobileNavLink component
+const MobileNavLink = ({ href, children, onClick }) => (
+  <Link
+    href={href}
+    onClick={onClick}
+    className="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 font-medium transition-colors"
+  >
+    {children}
+  </Link>
+);

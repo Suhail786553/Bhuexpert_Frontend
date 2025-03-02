@@ -4,6 +4,7 @@ import { Typewriter } from "react-simple-typewriter";
 import Particles from "react-tsparticles";
 import { loadFull } from "tsparticles";
 import { useCallback } from "react";
+import Link from "next/link";
 
 const ParticlesBackground = () => {
   const particlesInit = useCallback(async (engine) => {
@@ -106,7 +107,7 @@ const ParticlesBackground = () => {
 
 const Header = () => {
   return (
-    <header className="relative flex flex-col lg:flex-row items-center justify-between px-8 lg:px-36 py-40 bg-white overflow-hidden">
+    <header className="relative flex flex-col lg:flex-row items-center justify-between px-8 lg:px-36 lg:py-40 bg-white overflow-hidden">
       {/* Particles Background */}
       <ParticlesBackground />
 
@@ -129,13 +130,13 @@ const Header = () => {
         <p className="mt-4 text-gray-600 text-lg">
           Join industry-leading programs designed for<br/> Engineering & CS students.
         </p>
-        <button className="mt-6 px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-300 text-white rounded-full shadow-lg hover:shadow-xl transition-shadow text-lg font-semibold">
+        <Link href="/apply"><button className="mt-6 px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-300 text-white rounded-full shadow-lg hover:shadow-xl transition-shadow text-lg font-semibold">
           Apply Now
-        </button>
+        </button></Link>
       </div>
 
       {/* Images Section */}
-      <div className="relative flex gap-6 mt-10 lg:mt-0 lg:w-1/2 justify-center lg:ml-24 z-10">
+      <div className="relative flex gap-2 lg:gap-6 mt-10 lg:mt-0 lg:w-1/2 justify-center lg:ml-24 z-10">
         <div className="relative w-48 lg:w-60 h-60 lg:h-72 rounded-2xl overflow-hidden shadow-xl hover:transform hover:scale-105 transition-transform">
           <img
             src="https://www.codealpha.tech/img/hero-banner-1.jpg"
