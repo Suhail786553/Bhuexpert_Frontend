@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { FaHandsHelping, FaUserGraduate, FaBriefcase, FaChartLine, FaCertificate, FaRegClock } from "react-icons/fa";
-import { Card, CardContent, Typography } from "@mui/material";
+import {Typography } from "@mui/material";
 import Image from "next/image";
 
 const WhyChooseUs = () => {
@@ -37,7 +37,11 @@ const WhyChooseUs = () => {
       description: "24/7 access to materials with both part-time and full-time options",
     },
   ];
-
+  const stats = [
+    { number: "10,000+", label: "Successful Interns" },
+    { number: "89%", label: "Job Placement Rate" },
+    { number: "500+", label: "Hiring Partners" },
+  ];
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
@@ -62,41 +66,34 @@ const WhyChooseUs = () => {
 
 
       {/* Features Grid */}
-      <section className="p-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:mx-24">
-        {features.map((feature, index) => (
-          <Card
-            key={index}
-            className="p-6 shadow-lg transition-all duration-300 transform hover:scale-105 hover:shadow-xl"
-            style={{ borderRadius: "1rem" }}
-          >
-            <CardContent className="text-center">
+      <section className="p-10">
+        <h2 className="text-4xl font-bold text-center text-black mb-10">
+          Our Features
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:mx-24">
+          {features.map((feature, index) => (
+            <div
+              key={index}
+              className="p-6 shadow-lg transition-all duration-300 transform hover:scale-105 hover:shadow-xl bg-white rounded-xl text-center"
+            >
               <div className="mb-4">{feature.icon}</div>
-              <Typography variant="h5" className="font-bold mb-3">
-                {feature.title}
-              </Typography>
-              <Typography variant="body1" className="text-gray-600">
-                {feature.description}
-              </Typography>
-            </CardContent>
-          </Card>
-        ))}
+              <h3 className="text-xl font-bold mb-3">{feature.title}</h3>
+              <p className="text-gray-600">{feature.description}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* Stats Section */}
       <div className="bg-gradient-to-r from-blue-600 to-blue-400 text-white py-16 my-16">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-          <div className="p-4">
-            <Typography variant="h3" className="font-bold mb-2">10,000+</Typography>
-            <Typography variant="h6">Successful Interns</Typography>
-          </div>
-          <div className="p-4">
-            <Typography variant="h3" className="font-bold mb-2">89%</Typography>
-            <Typography variant="h6">Job Placement Rate</Typography>
-          </div>
-          <div className="p-4">
-            <Typography variant="h3" className="font-bold mb-2">500+</Typography>
-            <Typography variant="h6">Hiring Partners</Typography>
-          </div>
+          {stats.map((stat, index) => (
+            <div key={index} className="p-4">
+              <h3 className="text-5xl font-bold mb-2">{stat.number}</h3>
+              <p className="text-lg">{stat.label}</p>
+            </div>
+          ))}
         </div>
       </div>
 

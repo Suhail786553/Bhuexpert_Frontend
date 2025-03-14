@@ -17,7 +17,13 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav className={`fixed top-0 left-0 w-full bg-white ${isScrolled ? 'shadow-lg' : 'shadow-md'} z-50 transition-shadow`}>
+   <nav
+  className={`fixed top-0 left-0 w-full bg-white z-50 transition-shadow duration-300 ${
+    isScrolled
+      ? 'shadow-lg shadow-blue-600/50 bg-gradient-to-r from-blue-600 to-blue-400'
+      : 'shadow-md'
+  }`}
+>
       <div className="container mx-auto px-4 sm:px-6 lg:px-44">
         <div className="flex justify-between items-center h-16">
           {/* Logo - Left aligned */}
@@ -30,12 +36,12 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Menu - Right aligned */}
-          <div className="hidden md:flex items-center space-x-6">
-            <NavLink href="/">Home</NavLink>
-            <NavLink href="/internships">Internships</NavLink>
-            <NavLink href="/apply">Apply Now</NavLink>
-            <NavLink href="/mentors">Mentors</NavLink>
-            <NavLink href="/contact">Contact</NavLink>
+          <div className="hidden md:flex items-center space-x-6 cursor-pointer">
+            <NavLink href="/" isScrolled={isScrolled}>Home</NavLink>
+            <NavLink href="/internships" isScrolled={isScrolled}>Internships</NavLink>
+            <NavLink href="/apply" isScrolled={isScrolled}>Apply Now</NavLink>
+            <NavLink href="/mentors" isScrolled={isScrolled}>Mentors</NavLink>
+            <NavLink href="/contact" isScrolled={isScrolled}>Contact</NavLink>
             
             <Link
               href="/auth/login"
@@ -83,16 +89,18 @@ export default function Navbar() {
 }
 
 // Reusable NavLink component for desktop
-const NavLink = ({ href, children }) => (
+const NavLink = ({ href, children, isScrolled }) => (
   <Link
     href={href}
-    className="px-3 py-2 text-gray-700 hover:text-blue-600 font-medium transition-colors relative
-               after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] 
-               after:bg-blue-600 after:transition-all hover:after:w-full"
+    className={`px-3 py-2 font-medium transition-colors relative
+                after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] 
+                after:bg-blue-600 after:transition-all hover:after:w-full
+                ${isScrolled ? 'text-white hover:text-gray-200' : 'text-gray-700 hover:text-blue-600'}`}
   >
     {children}
   </Link>
 );
+
 
 // Reusable MobileNavLink component
 const MobileNavLink = ({ href, children, onClick }) => (
