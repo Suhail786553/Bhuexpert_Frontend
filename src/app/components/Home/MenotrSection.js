@@ -76,10 +76,10 @@ const MentorSection = () => {
         <section className="p-12 bg-gray-100">
       <div className="max-w-6xl mx-auto text-center">
         <h3 className="text-4xl font-extrabold text-gray-800">
-          Meet Our Expert Mentors
+        Unlock Your Potential with Industry Experts
         </h3>
         <p className="text-lg text-gray-600 mt-2">
-          Learn from top professionals in the industry.
+        Gain hands-on experience, career guidance, and real-world skills from top professionals
         </p>
       </div>
 
