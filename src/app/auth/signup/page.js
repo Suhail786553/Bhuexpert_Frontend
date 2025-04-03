@@ -5,6 +5,9 @@ import axios from "axios";
 import { useRouter } from "next/navigation";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 
 export default function Signup() {
   const [formData, setFormData] = useState({ name: "", email: "", password: "", otp: "" });
@@ -12,6 +15,10 @@ export default function Signup() {
   const [otpVerified, setOtpVerified] = useState(false);
   const [message, setMessage] = useState("");
   const router = useRouter();
+  // Separate loading states for each button
+  const [loadingOtp, setLoadingOtp] = useState(false);
+  const [loadingVerify, setLoadingVerify] = useState(false);
+  const [loadingSignup, setLoadingSignup] = useState(false);
 
   useEffect(() => {
     AOS.init({ duration: 1000, once: true }); // Initialize AOS animations
@@ -21,29 +28,41 @@ export default function Signup() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSendOtp = async () => {
+  const handleSendOtp = async (e) => {
+    e.preventDefault();
+    setLoadingOtp(true);
     console.log("Sending OTP...");
     try {
-      await axios.post("http://localhost:5000/api/auth/signup/send-otp", { email: formData.email });
+      await axios.post("http://localhost:5001/api/auth/signup/send-otp", { email: formData.email });
       setOtpSent(true);
+      toast.success("OTP Sent Successfully!");
       setMessage("OTP sent successfully to your email!");
       console.log("OTP Sent Successfully!");
     } catch (err) {
       setMessage("Error sending OTP. Try again.");
       console.error("OTP Send Error:", err);
     }
+    finally {
+      setLoadingOtp(false); // Hide loading after response
+    }
   };
 
-  const handleVerifyOtp = async () => {
+  const handleVerifyOtp = async (e) => {
+    e.preventDefault();
+    setLoadingVerify(true); // Show loading
     console.log("Verifying OTP...");
     try {
-      await axios.post("http://localhost:5000/api/auth/signup/verify-otp", { email: formData.email, otp: formData.otp });
+      await axios.post("http://localhost:5001/api/auth/signup/verify-otp", { email: formData.email, otp: formData.otp });
       setOtpVerified(true);
+      toast.success("OTP Verified! Now set your password.");
       setMessage("OTP Verified! Now set your password.");
       console.log("OTP Verified Successfully!");
     } catch (err) {
       setMessage("OTP verification failed.");
       console.error("OTP Verification Error:", err);
+    }
+    finally {
+      setLoadingVerify(false);
     }
   };
 
@@ -60,8 +79,9 @@ export default function Signup() {
     }
 
     console.log("Signing Up...");
+    setLoadingSignup(true);
     try {
-      const res = await axios.post("http://localhost:5000/api/auth/signup", {
+      const res = await axios.post("http://localhost:5001/api/auth/signup", {
         name: formData.name,
         email: formData.email,
         password: formData.password,
@@ -70,6 +90,7 @@ export default function Signup() {
       console.log("Signup Response:", res.data);
 
       if (res.status === 201) {
+        toast.success("Signup successful! Redirecting to login...");
         setMessage("Signup successful! Redirecting to login...");
         setTimeout(() => {
           router.push("/auth/login");
@@ -80,6 +101,9 @@ export default function Signup() {
     } catch (err) {
       setMessage(err.response?.data?.message || "Signup failed.");
       console.error("Signup Error:", err);
+    }
+    finally {
+      setLoadingSignup(false);
     }
   };
 
@@ -124,10 +148,17 @@ export default function Signup() {
               <button
                 type="button"
                 onClick={handleSendOtp}
-                className="w-full bg-blue-600 text-white py-2 mt-3 rounded-md hover:bg-blue-400 transition"
+                className="w-full bg-blue-600 text-white py-2 mt-3 rounded-md hover:bg-blue-400 transition flex justify-center items-center"
                 data-aos="zoom-in"
               >
-                Send OTP
+                {loadingOtp ? (
+                  <svg className="animate-spin h-5 w-5 text-white" viewBox="0 0 24 24" fill="none">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                  </svg>
+                ) : (
+                  "Send OTP"
+                )}
               </button>
             </>
           )}
@@ -146,10 +177,17 @@ export default function Signup() {
               <button
                 type="button"
                 onClick={handleVerifyOtp}
-                className="w-full bg-yellow-600 text-white py-2 mt-4 rounded-md hover:bg-yellow-700 transition"
+                className="w-full bg-blue-600 text-white text-white py-2 mt-4 rounded-md hover:bg-blue-400 text-white transition flex justify-center items-center"
                 data-aos="zoom-in"
               >
-                Verify OTP
+                {loadingVerify ? (
+                  <svg className="animate-spin h-5 w-5 text-white" viewBox="0 0 24 24" fill="none">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                  </svg>
+                ) : (
+                  "Verify OTP"
+                )}
               </button>
             </>
           )}
@@ -167,10 +205,17 @@ export default function Signup() {
               />
               <button
                 type="submit"
-                className="w-full bg-green-600 text-white py-2 mt-4 rounded-md hover:bg-green-700 transition"
+                className="w-full bg-blue-600 text-white text-white py-2 mt-4 rounded-md bg-blue-600 text-white transition flex justify-center items-center"
                 data-aos="zoom-in"
               >
-                Sign up
+                {loadingSignup ? (
+                  <svg className="animate-spin h-5 w-5 text-white" viewBox="0 0 24 24" fill="none">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                  </svg>
+                ) : (
+                  "Sign Up"
+                )}
               </button>
             </>
           )}
@@ -183,6 +228,7 @@ export default function Signup() {
           </Link>
         </p>
       </div>
+      <ToastContainer />
     </div>
   );
 }
