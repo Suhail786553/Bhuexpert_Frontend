@@ -2,9 +2,11 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import axios from "axios";
+// import axios from "axios";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { auth } from "../../firebase"; // adjust path as needed
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -24,27 +26,24 @@ export default function Login() {
     e.preventDefault();
     setLoading(true);
     setMessage("");
-
+  
     try {
-      const res = await axios.post("http://localhost:5001/api/auth/login", formData);
-      console.log("Server Response:", res.data);
-
-      if (res.data.success) {
-        toast.success("Login successful! Redirecting...");
-        setMessage("Login successful! Redirecting...");
-        setTimeout(() => router.push("/"), 2000);
-      } else {
-        setMessage(res.data.message || "Login failed.");
-      }
+       await signInWithEmailAndPassword(
+        auth,
+        formData.email,
+        formData.password
+      );
+      toast.success("Login successful! Redirecting...");
+      setMessage("Login successful! Redirecting...");
+      setTimeout(() => router.push("/"), 2000);
     } catch (err) {
-      console.error("Login Error:", err.response?.data || err.message);
+      console.error("Login Error:", err.message);
       toast.error("Login failed! Please try again.");
-      setMessage(err.response?.data?.message || "Login failed.");
+      setMessage(err.message || "Login failed.");
     } finally {
       setLoading(false);
     }
   };
-
   return (
     <div className="flex items-center justify-center min-h-screen" data-aos="fade-up">
       <div className="bg-blue-100 shadow-lg rounded-xl p-8 w-full max-w-sm" data-aos="zoom-in">
@@ -82,8 +81,6 @@ export default function Login() {
                 ? "bg-blue-400 cursor-not-allowed"
                 : "bg-blue-600 hover:bg-blue-700"
             } text-white`}
-            // disabled={loading}
-            // data-aos="zoom-in"
           >
             {loading ? (
               <>

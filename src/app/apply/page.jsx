@@ -37,16 +37,47 @@ const ApplicationForm = () => {
     { id: 4, title: "Resume", icon: faFileAlt }
   ];
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (currentStep < 4) {
-      setCurrentStep(currentStep + 1);
-    } else {
-      console.log("Form submitted:", formData);
-      setCurrentStep(5);
-    }
-  };
+  // const handleSubmit = (e) => {
 
+  //   e.preventDefault();
+  //   if (currentStep < 4) {
+  //     setCurrentStep(currentStep + 1);
+  //   } else {
+  //     console.log("Form submitted:", formData);
+  //     setCurrentStep(5);
+  //   }
+  // };
+// In ApplicationForm.js, update the handleSubmit function
+
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  
+  if (currentStep < 4) {
+    setCurrentStep(currentStep + 1);
+    return;
+  }
+   
+
+  try {
+    const formPayload = new FormData();
+    formPayload.append('data', JSON.stringify(formData));
+    if (formData.resume) {
+      formPayload.append('resume', formData.resume);
+    }
+    const API_BASE_URL = 'http://localhost:5001';
+    const response = await fetch(`${API_BASE_URL}/api/apply`, {
+      method: 'POST',
+      body: formPayload,
+    });
+
+    if (!response.ok) throw new Error('Submission failed');
+    
+    setCurrentStep(5);
+  } catch (error) {
+    console.error('Submission error:', error);
+    alert('Failed to submit application. Please try again.');
+  }
+};
   const handleBack = () => {
     if (currentStep > 1) setCurrentStep(currentStep - 1);
   };
@@ -63,60 +94,56 @@ const ApplicationForm = () => {
       <div className="max-w-4xl mx-auto">
         {/* Enhanced Progress Stepper */}
         <div className="mb-16">
-  <nav aria-label="Progress">
-    <ol className="flex items-center justify-between">
-      {steps.map((step, index) => (
-        <li key={step.id} className="relative flex-1">
-          <div className="flex flex-col items-center">
-            {/* Connection line */}
-            {index !== 0 && (
-              <div className="absolute left-1/2 -translate-x-1/2 top-5 w-full">
-                <div className="h-1 bg-gray-200 rounded-full overflow-hidden">
-                  <div
-                    className={`h-full bg-blue-600 rounded-full transition-all duration-500 ${
-                      currentStep > step.id 
-                        ? 'w-full' 
-                        : currentStep === step.id 
-                          ? 'w-1/2' 
-                          : 'w-0'
-                    }`}
-                  />
-                </div>
-              </div>
-            )}
+          <nav aria-label="Progress">
+            <ol className="flex items-center justify-between">
+              {steps.map((step, index) => (
+                <li key={step.id} className="relative flex-1">
+                  <div className="flex flex-col items-center">
+                    {/* Connection line */}
+                    {index !== 0 && (
+                      <div className="absolute left-1/8 -translate-x-1/2 top-5 w-full">
+                        <div className="h-1 bg-gray-200 rounded-full overflow-hidden">
+                          <div
+                            className={`h-full bg-blue-600 rounded-full transition-all duration-500 ${currentStep > step.id
+                                ? 'w-full'
+                                : currentStep === step.id
+                                  ? 'w-1/2'
+                                  : 'w-0'
+                              }`}
+                          />
+                        </div>
+                      </div>
+                    )}
 
-            {/* Step circle */}
-            <div className="relative z-10">
-              <div
-                className={`flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 ${
-                  currentStep >= step.id 
-                    ? "bg-blue-600 shadow-lg shadow-blue-100" 
-                    : "bg-white border-2 border-gray-300"
-                }`}
-              >
-                <FontAwesomeIcon
-                  icon={step.icon}
-                  className={`text-lg ${
-                    currentStep >= step.id ? "text-white" : "text-gray-400"
-                  }`}
-                />
-              </div>
-            </div>
+                    {/* Step circle */}
+                    <div className="relative z-10">
+                      <div
+                        className={`flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 ${currentStep >= step.id
+                            ? "bg-blue-600 shadow-lg shadow-blue-100"
+                            : "bg-white border-2 border-gray-300"
+                          }`}
+                      >
+                        <FontAwesomeIcon
+                          icon={step.icon}
+                          className={`text-lg ${currentStep >= step.id ? "text-white" : "text-gray-400"
+                            }`}
+                        />
+                      </div>
+                    </div>
 
-            {/* Step title */}
-            <span
-              className={`mt-4 text-sm font-semibold ${
-                currentStep >= step.id ? "text-blue-600" : "text-gray-500"
-              }`}
-            >
-              {step.title}
-            </span>
-          </div>
-        </li>
-      ))}
-    </ol>
-  </nav>
-</div>
+                    {/* Step title */}
+                    <span
+                      className={`mt-4 text-sm font-semibold ${currentStep >= step.id ? "text-blue-600" : "text-gray-500"
+                        }`}
+                    >
+                      {step.title}
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </div>
 
         {currentStep === 5 ? (
           /* Enhanced Confirmation Screen */
@@ -135,7 +162,7 @@ const ApplicationForm = () => {
               email to your address. Our team will review your application and get back
               to you within 3-5 business days.
             </p>
-            
+
             <div className="bg-blue-50 rounded-xl p-6 mb-8">
               <h3 className="text-lg font-semibold text-blue-800 mb-4">
                 Next Steps in Your Journey
@@ -187,7 +214,7 @@ const ApplicationForm = () => {
                   <h3 className="text-2xl font-bold text-gray-900 mb-2">Personal Information</h3>
                   <p className="text-gray-500">Let's start with your basic details</p>
                 </div>
-                
+
                 <div className="space-y-6">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -203,7 +230,7 @@ const ApplicationForm = () => {
                       onChange={(e) => handleInputChange("personal", "name", e.target.value)}
                     />
                   </div>
-                  
+
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -219,7 +246,7 @@ const ApplicationForm = () => {
                         onChange={(e) => handleInputChange("personal", "email", e.target.value)}
                       />
                     </div>
-                    
+
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
                         Phone Number
@@ -241,123 +268,123 @@ const ApplicationForm = () => {
 
             {/* Similar enhanced structure for other steps */}
             {/* Education Section */}
-{currentStep === 2 && (
-  <div className="space-y-8">
-    <div className="mb-10">
-      <h3 className="text-2xl font-bold text-gray-900 mb-2">Education Details</h3>
-      <p className="text-gray-500">Tell us about your academic background</p>
-    </div>
+            {currentStep === 2 && (
+              <div className="space-y-8">
+                <div className="mb-10">
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">Education Details</h3>
+                  <p className="text-gray-500">Tell us about your academic background</p>
+                </div>
 
-    <div className="space-y-6">
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          University/Institution
-          <span className="text-red-500 ml-1">*</span>
-        </label>
-        <input
-          type="text"
-          required
-          className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all placeholder-gray-400"
-          placeholder="University of Technology"
-          value={formData.education.university}
-          onChange={(e) => handleInputChange("education", "university", e.target.value)}
-        />
-      </div>
+                <div className="space-y-6">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      University/Institution
+                      <span className="text-red-500 ml-1">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all placeholder-gray-400"
+                      placeholder="University of Technology"
+                      value={formData.education.university}
+                      onChange={(e) => handleInputChange("education", "university", e.target.value)}
+                    />
+                  </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
-            Degree Program
-            <span className="text-red-500 ml-1">*</span>
-          </label>
-          <select
-            required
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all bg-white"
-            value={formData.education.degree}
-            onChange={(e) => handleInputChange("education", "degree", e.target.value)}
-          >
-            <option value="">Select Degree</option>
-            <option>Bachelor's Degree</option>
-            <option>Master's Degree</option>
-            <option>PhD</option>
-            <option>Diploma</option>
-          </select>
-        </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Degree Program
+                        <span className="text-red-500 ml-1">*</span>
+                      </label>
+                      <select
+                        required
+                        className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all bg-white"
+                        value={formData.education.degree}
+                        onChange={(e) => handleInputChange("education", "degree", e.target.value)}
+                      >
+                        <option value="">Select Degree</option>
+                        <option>Bachelor's Degree</option>
+                        <option>Master's Degree</option>
+                        <option>PhD</option>
+                        <option>Diploma</option>
+                      </select>
+                    </div>
 
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
-            Graduation Date
-            <span className="text-red-500 ml-1">*</span>
-          </label>
-          <input
-            type="month"
-            required
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all"
-            value={formData.education.graduation}
-            onChange={(e) => handleInputChange("education", "graduation", e.target.value)}
-          />
-        </div>
-      </div>
-    </div>
-  </div>
-)}
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Graduation Date
+                        <span className="text-red-500 ml-1">*</span>
+                      </label>
+                      <input
+                        type="month"
+                        required
+                        className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all"
+                        value={formData.education.graduation}
+                        onChange={(e) => handleInputChange("education", "graduation", e.target.value)}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
 
-{/* Experience Section */}
-{currentStep === 3 && (
-  <div className="space-y-8">
-    <div className="mb-10">
-      <h3 className="text-2xl font-bold text-gray-900 mb-2">Professional Experience</h3>
-      <p className="text-gray-500">Share your technical background and achievements</p>
-    </div>
+            {/* Experience Section */}
+            {currentStep === 3 && (
+              <div className="space-y-8">
+                <div className="mb-10">
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">Professional Experience</h3>
+                  <p className="text-gray-500">Share your technical background and achievements</p>
+                </div>
 
-    <div className="space-y-6">
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          Technical Skills
-          <span className="text-red-500 ml-1">*</span>
-        </label>
-        <input
-          type="text"
-          required
-          className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all placeholder-gray-400"
-          placeholder="JavaScript, Python, React, Node.js"
-          value={formData.experience.skills}
-          onChange={(e) => handleInputChange("experience", "skills", e.target.value)}
-        />
-        <p className="text-sm text-gray-500 mt-2">Separate skills with commas</p>
-      </div>
+                <div className="space-y-6">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Technical Skills
+                      <span className="text-red-500 ml-1">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all placeholder-gray-400"
+                      placeholder="JavaScript, Python, React, Node.js"
+                      value={formData.experience.skills}
+                      onChange={(e) => handleInputChange("experience", "skills", e.target.value)}
+                    />
+                    <p className="text-sm text-gray-500 mt-2">Separate skills with commas</p>
+                  </div>
 
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          Projects Overview
-          <span className="text-red-500 ml-1">*</span>
-        </label>
-        <textarea
-          rows={4}
-          required
-          className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all placeholder-gray-400"
-          placeholder="Describe your key projects, role, and technologies used..."
-          value={formData.experience.projects}
-          onChange={(e) => handleInputChange("experience", "projects", e.target.value)}
-        />
-      </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Projects Overview
+                      <span className="text-red-500 ml-1">*</span>
+                    </label>
+                    <textarea
+                      rows={4}
+                      required
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all placeholder-gray-400"
+                      placeholder="Describe your key projects, role, and technologies used..."
+                      value={formData.experience.projects}
+                      onChange={(e) => handleInputChange("experience", "projects", e.target.value)}
+                    />
+                  </div>
 
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          GitHub/Portfolio URL
-          <span className="text-gray-500 ml-1">(optional)</span>
-        </label>
-        <input
-          type="url"
-          className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all placeholder-gray-400"
-          placeholder="https://github.com/yourprofile"
-          value={formData.experience.github}
-          onChange={(e) => handleInputChange("experience", "github", e.target.value)}
-        />
-      </div>
-    </div>
-  </div>
-)}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      GitHub/Portfolio URL
+                      <span className="text-gray-500 ml-1">(optional)</span>
+                    </label>
+                    <input
+                      type="url"
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all placeholder-gray-400"
+                      placeholder="https://github.com/yourprofile"
+                      value={formData.experience.github}
+                      onChange={(e) => handleInputChange("experience", "github", e.target.value)}
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
 
             {currentStep === 4 && (
               <div className="space-y-8">
@@ -368,20 +395,18 @@ const ApplicationForm = () => {
 
                 <div
                   {...getRootProps()}
-                  className={`group border-2 border-dashed rounded-2xl p-10 text-center cursor-pointer transition-all ${
-                    isDragActive 
+                  className={`group border-2 border-dashed rounded-2xl p-10 text-center cursor-pointer transition-all ${isDragActive
                       ? "border-blue-500 bg-blue-50 scale-[1.02]"
                       : "border-gray-200 hover:border-blue-400"
-                  }`}
+                    }`}
                 >
                   <input {...getInputProps()} />
                   <div className="space-y-4">
                     <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-2xl mb-4 transition-all group-hover:bg-blue-200">
                       <FontAwesomeIcon
                         icon={faFileAlt}
-                        className={`text-3xl ${
-                          isDragActive ? "text-blue-600" : "text-gray-400"
-                        } transition-colors`}
+                        className={`text-3xl ${isDragActive ? "text-blue-600" : "text-gray-400"
+                          } transition-colors`}
                       />
                     </div>
                     <p className="text-gray-600 font-medium">
