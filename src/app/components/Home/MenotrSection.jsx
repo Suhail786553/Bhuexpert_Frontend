@@ -3,9 +3,6 @@ import React from "react";
 import Image from "next/image";
 import { FaEnvelope, FaSearch, FaPhone } from "react-icons/fa";
 import { Typography } from "@mui/material";
-// import { Card, CardContent, Typography } from "@mui/material";
-// import { FaUserTie } from "react-icons/fa";
-
 const mentors = [
   {
     image: "https://imagedelivery.net/xaKlCos5cTg_1RWzIu_h-A/a745a651-95f3-464d-3798-1bcee7963b00/public",

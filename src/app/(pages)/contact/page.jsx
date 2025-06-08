@@ -12,11 +12,6 @@ export default function ContactForm() {
   });
   const [loading, setLoading] = useState(false); // Loading state
 
-  const baseURL =
-    window.location.hostname === "localhost"
-      ? "http://localhost:5001/api/contact"
-      : "https://yourbackend.com/api/contact";
-
 
   // Handle Input Change
   const handleChange = (e) => {
@@ -30,7 +25,10 @@ export default function ContactForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-
+    const baseURL =
+      window.location.hostname === "localhost"
+        ? "http://localhost:5001/api/contact"
+        : "https://yourbackend.com/api/contact";
     // Debugging: Log Form Data Before Sending
     console.log("Submitting Data:", formData);
 
