@@ -2,8 +2,9 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { MdOutlineEmail } from "react-icons/md";
+import Button from "../../components/common/Button";
 
-const ContactForm = () => {
+export default function ContactForm() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -137,20 +138,18 @@ const ContactForm = () => {
               required
             />
 
-            <button
+            <Button
               type="submit"
-              className={`w-full p-3 text-white rounded-md shadow-lg bg-gradient-to-r from-[#0062ff] to-[#4a90e2] hover:from-[#004ecb] hover:to-[#357ab7] transition-all ${loading ? "opacity-50 cursor-not-allowed" : ""
+              className={`lg:mx-40 mx-10 ${loading ? "opacity-50 cursor-not-allowed" : ""
                 }`}
               style={{ fontSize: "18px" }}
               disabled={loading}
             >
               {loading ? "Sending..." : "Send Message"}
-            </button>
+            </Button>
           </form>
         </motion.div>
       </div>
     </section>
   );
 };
-
-export default ContactForm;

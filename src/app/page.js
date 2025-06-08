@@ -4,7 +4,7 @@ import Professional from './components/Home/professional'
 // import InternshipCategory from './components/Home/InternshipCategory.js';
 import MentorSection from './components/Home/MenotrSection';
 import WhyChooseUs from './components/Home/whychooseus';
-import Contact from './contact/page'
+import Contact from './(pages)/contact/page'
 export default function Home() {
   return (
     <div>

@@ -3,6 +3,8 @@ import React, { useState, useEffect, useRef } from "react";
 import { FaHandsHelping, FaUserGraduate, FaBriefcase, FaChartLine, FaCertificate, FaRegClock } from "react-icons/fa";
 import { Typography } from "@mui/material";
 import Image from "next/image";
+import Button from "../common/Button";
+import Link from "next/link";
 
 const WhyChooseUs = () => {
   const features = [
@@ -69,7 +71,7 @@ const WhyChooseUs = () => {
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
       <div className="text-center pt-20 pb-16 px-4 bg-gradient-to-b from-blue-50 to-white">
-        <Typography variant="h3" className="font-bold mb-4">
+        <Typography variant="h4" className="font-bold mb-4">
           Why Choose AtlanAI Internships?
         </Typography>
         <Typography variant="h6" className="text-gray-600 mb-8 w-full mx-auto">
@@ -83,7 +85,7 @@ const WhyChooseUs = () => {
 
       {/* Features Grid */}
       <section className="p-10">
-        <h2 className="text-4xl font-bold text-center text-black mb-10">Our Features</h2>
+        <Typography variant="h4" className="font-bold text-center mb-10">Our Features</Typography>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:mx-24">
           {features.map((feature, index) => (
@@ -113,9 +115,14 @@ const WhyChooseUs = () => {
       {/* CTA Section */}
       <div className="text-center py-16 px-4">
         <Typography variant="h4" className="font-bold mb-6">Ready to Launch Your Career?</Typography>
-        <button className="mt-4 bg-gradient-to-r from-blue-600 to-blue-400 hover:from-blue-700 hover:to-blue-500 text-white py-3 px-6 rounded-full text-lg transition-all shadow-lg hover:shadow-xl" href="/apply">
+        {/* <button className="mt-4 bg-gradient-to-r from-blue-600 to-blue-400 hover:from-blue-700 hover:to-blue-500 text-white py-3 px-6 rounded-full text-lg transition-all shadow-lg hover:shadow-xl" href="/apply">
           Start Your Application Now
-        </button>
+        </button> */}
+        <Link href='/apply'>
+          <Button>
+            Start Your Application Now
+          </Button>
+        </Link>
       </div>
     </div>
   );

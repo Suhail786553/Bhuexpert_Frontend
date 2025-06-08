@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="w-full">
           <h2 className="text-2xl font-bold mb-3">Join the AtlanAI Internship</h2>
           <p className="text-gray-400 mb-4">
-            Let's make something great together. We are trusted by over 70,000+ interns. 
+            Let's make something great together. We are trusted by over 70,000+ interns.
             Join CodeClause internship and grow your career.
           </p>
           <button className="bg-white text-gray-900 px-6 py-2 rounded-full font-semibold">
@@ -21,21 +21,21 @@ export default function Footer() {
           <div>
             <h3 className="font-bold text-lg mb-3">Need Help?</h3>
             <ul className="space-y-2">
-              <li>Contact</li>
-              <li>Apply Now</li>
-              <li>Terms of Use</li>
-              <li>Privacy Policy</li>
-              <li>Refund Policy</li>
+              <li><a href="/contact" className="hover:text-white">Contact</a></li>
+              <li><a href="/apply" className="hover:text-white">Apply Now</a></li>
+              <li><a href="/terms" className="hover:text-white">Terms of Use</a></li>
+              <li><a href="/privacy" className="hover:text-white">Privacy Policy</a></li>
+              <li><a href="/refund" className="hover:text-white">Refund Policy</a></li>
             </ul>
           </div>
           <div>
             <h3 className="font-bold text-lg mb-3">Learn More</h3>
             <ul className="space-y-2">
-              <li>About Us</li>
-              <li>Top Achievers</li>
-              <li>Collab & MOU</li>
-              <li>Why AtlanAI Internship?</li>
-              <li>Be a Speaker</li>
+              <li><a href="/about" className="hover:text-white">About Us</a></li>
+              <li><a href="/top-achievers" className="hover:text-white">Top Achievers</a></li>
+              <li><a href="/collab-mou" className="hover:text-white">Collab & MOU</a></li>
+              <li><a href="/internship-benefits" className="hover:text-white">Why AtlanAI Internship?</a></li>
+              <li><a href="/be-a-speaker" className="hover:text-white">Be a Speaker</a></li>
             </ul>
           </div>
         </div>

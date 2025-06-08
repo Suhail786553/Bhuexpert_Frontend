@@ -2,11 +2,10 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-// import axios from "axios";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "../../firebase"; // adjust path as needed
+import { auth } from "../../firebase";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -26,15 +25,15 @@ export default function Login() {
     e.preventDefault();
     setLoading(true);
     setMessage("");
-  
+
     try {
-       await signInWithEmailAndPassword(
+      await signInWithEmailAndPassword(
         auth,
         formData.email,
         formData.password
       );
       toast.success("Login successful! Redirecting...");
-      setMessage("Login successful! Redirecting...");
+      // setMessage("Login successful! Redirecting...");
       setTimeout(() => router.push("/"), 2000);
     } catch (err) {
       console.error("Login Error:", err.message);
@@ -76,19 +75,18 @@ export default function Login() {
           />
           <button
             type="submit"
-            className={`w-full py-2 mt-4 rounded-md transition flex items-center justify-center ${
-              loading
-                ? "bg-blue-400 cursor-not-allowed"
-                : "bg-blue-600 hover:bg-blue-700"
-            } text-white`}
+            className={`w-full py-2 mt-4 rounded-md transition flex items-center justify-center ${loading
+              ? "bg-blue-400 cursor-not-allowed"
+              : "bg-blue-600 hover:bg-blue-700"
+              } text-white`}
           >
             {loading ? (
               <>
                 <svg className="animate-spin h-5 w-5 text-white" viewBox="0 0 24 24" fill="none">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-                  </svg>
-                
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                </svg>
+
               </>
             ) : (
               "Sign in"
@@ -102,7 +100,7 @@ export default function Login() {
           </Link>
         </p>
       </div>
-      <ToastContainer/>
+      <ToastContainer />
     </div>
   );
 }

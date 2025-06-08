@@ -5,14 +5,11 @@ import Link from "next/link";
 import { auth } from "../../firebase";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { UserCircle } from "lucide-react";
-// import { ToastContainer, toast } from "react-toastify";
-// import "react-toastify/dist/ReactToastify.css";
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [user, setUser] = useState(null);
 
-  // Optional: Add scroll detection for navbar style
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
       console.log("User logged in:", firebaseUser);
@@ -30,8 +27,6 @@ export default function Navbar() {
 
   const handleLogout = async () => {
     await signOut(auth);
-    // toast.success("Logout successful!");
-    alert("Logout Succesfully!")
   };
 
   return (
@@ -77,7 +72,9 @@ export default function Navbar() {
               ) : (
                 <Link
                   href="/auth/login"
-                  className="ml-4 px-6 py-2 rounded-full bg-gradient-to-r from-blue-600 to-blue-400 hover:from-blue-700 hover:to-blue-500 text-white font-medium flex items-center gap-2 transition-all shadow-md hover:shadow-lg"
+                  className={`ml-4 px-6 py-2 rounded-full font-medium flex items-center gap-2 transition-all shadow-md hover:shadow-lg
+                   ${isScrolled ? 'bg-white text-black' : 'bg-gradient-to-r from-blue-600 to-blue-300 text-white hover:from-blue-700 hover:to-blue-500'
+                    }`}
                 >
                   Login
                   <span className="text-lg">→</span>
@@ -126,7 +123,7 @@ export default function Navbar() {
             ) : (
               <Link
                 href="/auth/login"
-                className="mt-2 block px-4 py-2 text-center rounded-full bg-gradient-to-r from-blue-600 to-blue-400 text-white font-medium hover:from-blue-700 hover:to-blue-500 transition-all"
+                className={`mt-2 block px-4 py-2 text-center rounded-full font-medium transition-all ${isScrolled ? 'bg-white text-gray-600' : 'bg-gradient-to-r from-blue-600 to-blue-400 text-white'}`}
                 onClick={() => setIsOpen(false)}
               >
                 Login
@@ -135,32 +132,27 @@ export default function Navbar() {
           </div>
         </div>
       </nav>
-      {/* <ToastContainer position="top-right" autoClose={3000} /> */}
     </>
   );
 }
-
-// Reusable NavLink component for desktop
 const NavLink = ({ href, children, isScrolled }) => (
   <Link
     href={href}
     className={`px-3 py-2 font-medium transition-colors relative
                 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] 
                 after:bg-blue-600 after:transition-all hover:after:w-full
-                ${isScrolled ? 'text-white hover:text-gray-200' : 'text-gray-700 hover:text-blue-600'}`}
+                ${isScrolled ? 'text-white hover:text-black' : 'black hover:text-blue-600'}`}
   >
     {children}
   </Link>
 );
-
-
-// Reusable MobileNavLink component
 const MobileNavLink = ({ href, children, onClick }) => (
   <Link
     href={href}
     onClick={onClick}
-    className="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 font-medium transition-colors"
+    className="block px-3 py-2 rounded-md text-black font-medium transition-colors"
   >
     {children}
   </Link>
+
 );

@@ -2,6 +2,7 @@
 import React from "react";
 import Image from "next/image";
 import { FaEnvelope, FaSearch, FaPhone } from "react-icons/fa";
+import { Typography } from "@mui/material";
 // import { Card, CardContent, Typography } from "@mui/material";
 // import { FaUserTie } from "react-icons/fa";
 
@@ -75,9 +76,9 @@ const MentorSection = () => {
         </section>
         <section className="p-12 bg-gray-100">
       <div className="max-w-6xl mx-auto text-center">
-        <h3 className="text-4xl font-extrabold text-gray-800">
+        <Typography variant="h4" className="text-4xl font-bold ">
         Unlock Your Potential with Industry Experts
-        </h3>
+        </Typography>
         <p className="text-lg text-gray-600 mt-2">
         Gain hands-on experience, career guidance, and real-world skills from top professionals
         </p>

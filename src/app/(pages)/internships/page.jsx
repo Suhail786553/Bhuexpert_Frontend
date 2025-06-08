@@ -1,7 +1,9 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Typewriter } from "react-simple-typewriter";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { auth } from '../../firebase'
+import { onAuthStateChanged } from "firebase/auth";
 import Link from "next/link";
 import {
   faSearch,
@@ -12,9 +14,22 @@ import {
   faMobileAlt,
   faChartLine,
 } from "@fortawesome/free-solid-svg-icons";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import ProgramSection from './program'
+import CTASection from "./CTASection";
 
 const InternshipPage = () => {
   const [activeFilter, setActiveFilter] = useState("all");
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (FirebaseUser) => {
+      console.log("User logged in:", FirebaseUser);
+      setUser(FirebaseUser);
+    })
+    return () => unsubscribe();
+  }, []);
 
   const domains = [
     {
@@ -24,7 +39,7 @@ const InternshipPage = () => {
       type: "Full-time",
       level: "Intermediate",
       category: "tech",
-      status: "featured",
+      path: "https://coder-coder.com/learn-web-development/#:~:text=Steps%20to%20learn%20web%20development%20basics%3A%201%20Learn,Learn%20back-end%20basics%3A%20servers%20and%20databases%2C%20programming%20languages"
     },
     {
       icon: faMobileAlt,
@@ -33,7 +48,7 @@ const InternshipPage = () => {
       type: "Part-time",
       level: "Beginner",
       category: "tech",
-      status: "popular",
+      path: "/internships/mobile-app-development"
     },
     {
       icon: faChartLine,
@@ -42,6 +57,7 @@ const InternshipPage = () => {
       type: "Remote",
       level: "Any",
       category: "non-tech",
+      path: "/internships/digital-marketing"
     },
     {
       icon: faGraduationCap,
@@ -50,7 +66,7 @@ const InternshipPage = () => {
       type: "Full-time",
       level: "Advanced",
       category: "design",
-      status: "featured",
+      path: "/internships/ui-ux-design"
     },
     {
       icon: faBriefcase,
@@ -59,6 +75,7 @@ const InternshipPage = () => {
       type: "Hybrid",
       level: "Intermediate",
       category: "management",
+      path: "/internships/business-development"
     },
     {
       icon: faLaptopCode,
@@ -67,8 +84,10 @@ const InternshipPage = () => {
       type: "Full-time",
       level: "Advanced",
       category: "tech",
+      path: "/internships/data-science"
     },
   ];
+
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -120,7 +139,7 @@ const InternshipPage = () => {
               Explore Internships
             </Link>
             <Link
-              href="/login"
+              href="/auth/login"
               className="px-6 py-3 rounded-full bg-gradient-to-r from-white to-gray-300 text-gray-900 font-semibold hover:from-gray-200 hover:to-gray-400 transition"
             >
               Log In
@@ -131,6 +150,7 @@ const InternshipPage = () => {
 
 
       {/* Internship Listings */}
+
       <div className="px-8 lg:px-36 py-16 bg-white">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-2xl font-semibold text-gray-900 mb-8">
@@ -143,33 +163,16 @@ const InternshipPage = () => {
             {domains
               .filter((domain) => activeFilter === "all" || domain.category === activeFilter)
               .map((domain, index) => (
-                <div
-                  key={index}
-                  className="group bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 border border-gray-200 relative"
-                >
-                  {domain.status && (
-                    <span className={`absolute top-4 right-4 px-3 py-1 text-xs rounded-full ${
-                      domain.status === "featured"
-                        ? "bg-blue-100 text-blue-800"
-                        : "bg-green-100 text-green-800"
-                    }`}>
-                      {domain.status.charAt(0).toUpperCase() + domain.status.slice(1)}
-                    </span>
-                  )}
+                <div key={index} className="group bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 border border-gray-200 relative">
                   <div className="flex items-start justify-between mb-4">
                     <div className="w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center">
-                      <FontAwesomeIcon
-                        icon={domain.icon}
-                        className="text-blue-600 text-xl"
-                      />
+                      <FontAwesomeIcon icon={domain.icon} className="text-blue-600 text-xl" />
                     </div>
                     <span className="px-3 py-1 text-sm rounded-full bg-gray-100 text-gray-600">
                       {domain.type}
                     </span>
                   </div>
-                  <h3 className="text-xl font-semibold mb-2 text-gray-900">
-                    {domain.title}
-                  </h3>
+                  <h3 className="text-xl font-semibold mb-2 text-gray-900">{domain.title}</h3>
                   <div className="flex flex-col gap-2 mb-6">
                     <div className="flex items-center text-sm text-gray-600">
                       <FontAwesomeIcon icon={faClock} className="mr-2 w-4" />
@@ -181,96 +184,36 @@ const InternshipPage = () => {
                     </div>
                   </div>
                   <div className="flex justify-between items-center border-t border-gray-100 pt-4">
-                    <button className="text-blue-600 font-medium hover:text-blue-700 flex items-center gap-2 group-hover:underline">
-                      View Details
-                      <span className="transition-transform group-hover:translate-x-1">
-                        →
-                      </span>
+
+                    <button
+                      onClick={() => {
+                        if (user) {
+                          window.location.href = domain.path;
+                        } else {
+                          toast.success("Please log in to view internship details.",);
+                          setTimeout(() => {
+                            window.location.href = '/auth/login'
+                          }, 1000);
+                        }
+                      }}
+                      className="text-blue-600 font-medium hover:text-blue-700 flex items-center gap-2 group-hover:underline"
+                    >
+                      View Details <span className="transition-transform group-hover:translate-x-1">→</span>
                     </button>
-                    <span className="text-sm text-gray-500">5 seats left</span>
+
                   </div>
                 </div>
               ))}
           </div>
         </div>
       </div>
+      <ToastContainer />
 
-      {/* Program Highlights */}
-      <div className="bg-gray-50 py-16 px-8 lg:px-36 border-t border-gray-100">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">
-            Professional Development Framework
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-              <div className="w-16 h-16 bg-blue-50 rounded-xl flex items-center justify-center mb-4">
-                <FontAwesomeIcon icon={faBriefcase} className="text-blue-600 text-2xl" />
-              </div>
-              <h3 className="text-xl font-semibold mb-3 text-gray-900">
-                Project Portfolio
-              </h3>
-              <p className="text-gray-600">
-                Build 3-5 production-grade projects with code reviews from senior
-                developers
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-              <div className="w-16 h-16 bg-green-50 rounded-xl flex items-center justify-center mb-4">
-                <FontAwesomeIcon
-                  icon={faGraduationCap}
-                  className="text-green-600 text-2xl"
-                />
-              </div>
-              <h3 className="text-xl font-semibold mb-3 text-gray-900">
-                Mentorship Program
-              </h3>
-              <p className="text-gray-600">
-                Weekly 1:1 sessions with industry experts and career coaching
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-              <div className="w-16 h-16 bg-purple-50 rounded-xl flex items-center justify-center mb-4">
-                <FontAwesomeIcon
-                  icon={faChartLine}
-                  className="text-purple-600 text-2xl"
-                />
-              </div>
-              <h3 className="text-xl font-semibold mb-3 text-gray-900">
-                Career Acceleration
-              </h3>
-              <p className="text-gray-600">
-                Exclusive access to our partner network and interview preparation
-                resources
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
 
-      {/* Light CTA Section */}
-      <div className="bg-gradient-to-br from-blue-50 to-white py-16 px-8 lg:px-36 border-t border-gray-100">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="bg-white rounded-xl p-8 shadow-sm border border-gray-200">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              Start Your Professional Journey
-            </h2>
-            <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
-              Join our next cohort and gain the skills, experience, and network to
-              succeed in today's competitive tech landscape
-            </p>
-            <div className="flex justify-center gap-4">
-              <button className="px-6 py-3 bg-gradient-to-r from-[#0062ff] to-[#4a90e2] hover:from-[#004ecb] hover:to-[#357ab7] text-white rounded-lg font-medium transition-colors shadow-sm">
-                Browse Internships
-              </button>
-              <button className="px-6 py-3 border border-blue-600 text-blue-600 rounded-lg font-medium hover:bg-blue-50 transition-colors">
-                Attend Info Session
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <ProgramSection />
+      <CTASection />
+
     </div>
   );
 };
-
 export default InternshipPage;
