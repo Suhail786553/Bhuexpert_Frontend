@@ -32,61 +32,62 @@ const InternshipPage = () => {
   }, []);
 
   const domains = [
-    {
-      icon: faLaptopCode,
-      title: "Web Development",
-      duration: "2-6 Months",
-      type: "Full-time",
-      level: "Intermediate",
-      category: "tech",
-      path: "https://coder-coder.com/learn-web-development/#:~:text=Steps%20to%20learn%20web%20development%20basics%3A%201%20Learn,Learn%20back-end%20basics%3A%20servers%20and%20databases%2C%20programming%20languages"
-    },
-    {
-      icon: faMobileAlt,
-      title: "Mobile App Development",
-      duration: "3-6 Months",
-      type: "Part-time",
-      level: "Beginner",
-      category: "tech",
-      path: "/internships/mobile-app-development"
-    },
-    {
-      icon: faChartLine,
-      title: "Digital Marketing",
-      duration: "1-3 Months",
-      type: "Remote",
-      level: "Any",
-      category: "non-tech",
-      path: "/internships/digital-marketing"
-    },
-    {
-      icon: faGraduationCap,
-      title: "UI/UX Design",
-      duration: "2-4 Months",
-      type: "Full-time",
-      level: "Advanced",
-      category: "design",
-      path: "/internships/ui-ux-design"
-    },
-    {
-      icon: faBriefcase,
-      title: "Business Development",
-      duration: "3-6 Months",
-      type: "Hybrid",
-      level: "Intermediate",
-      category: "management",
-      path: "/internships/business-development"
-    },
-    {
-      icon: faLaptopCode,
-      title: "Data Science",
-      duration: "4-8 Months",
-      type: "Full-time",
-      level: "Advanced",
-      category: "tech",
-      path: "/internships/data-science"
-    },
-  ];
+  {
+    icon: faLaptopCode,
+    title: "Web Development",
+    duration: "2-6 Months",
+    type: "Remote",
+    level: "Beginner",
+    category: "tech",
+    path: "https://coder-coder.com/learn-web-development/#:~:text=Steps%20to%20learn%20web%20development%20basics%3A%201%20Learn,Learn%20back-end%20basics%3A%20servers%20and%20databases%2C%20programming%20languages"
+  },
+  {
+    icon: faMobileAlt,
+    title: "Mobile App Development",
+    duration: "3-6 Months",
+    type: "Remote",
+    level: "Beginner",
+    category: "tech",
+    path: "https://developer.android.com/courses/android-basics-kotlin/course"
+  },
+  {
+    icon: faChartLine,
+    title: "Digital Marketing",
+    duration: "1-3 Months",
+    type: "Remote",
+    level: "Beginner",
+    category: "non-tech",
+    path: "https://learn.digital.google.com/digitalgarage/course/digital-marketing"
+  },
+  {
+    icon: faGraduationCap,
+    title: "UI/UX Design",
+    duration: "2-4 Months",
+    type: "Remote",
+    level: "Beginner",
+    category: "design",
+    path: "https://www.coursera.org/specializations/ui-ux-design" 
+  },
+  {
+    icon: faBriefcase,
+    title: "Business Development",
+    duration: "3-6 Months",
+    type: "Remote",
+    level: "Beginner",
+    category: "management",
+    path: "https://www.linkedin.com/learning/paths/become-a-business-development-representative" 
+  },
+  {
+    icon: faLaptopCode,
+    title: "Data Science",
+    duration: "4-8 Months",
+    type: "Remote",
+    level: "Beginner",
+    category: "tech",
+    path: "https://www.coursera.org/specializations/data-science-python" 
+  },
+];
+
 
 
   return (

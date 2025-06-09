@@ -15,13 +15,12 @@ export default function Signup() {
   const [otpVerified, setOtpVerified] = useState(false);
   const [message, setMessage] = useState("");
   const router = useRouter();
-  // Separate loading states for each button
   const [loadingOtp, setLoadingOtp] = useState(false);
   const [loadingVerify, setLoadingVerify] = useState(false);
   const [loadingSignup, setLoadingSignup] = useState(false);
 
   useEffect(() => {
-    AOS.init({ duration: 1000, once: true }); // Initialize AOS animations
+    AOS.init({ duration: 1000, once: true });
   }, []);
 
   const handleChange = (e) => {
@@ -35,30 +34,28 @@ export default function Signup() {
     try {
       await axios.post("http://localhost:5001/api/auth/signup/send-otp", { email: formData.email });
       setOtpSent(true);
-      toast.success("OTP Sent Successfully!");
-      setMessage("OTP sent successfully to your email!");
+      toast.success("OTP Sent Successfully to your email!");
       console.log("OTP Sent Successfully!");
     } catch (err) {
-      setMessage("Error sending OTP. Try again.");
+      toast.error("Error sending OTP. Try again.")
       console.error("OTP Send Error:", err);
     }
     finally {
-      setLoadingOtp(false); // Hide loading after response
+      setLoadingOtp(false);
     }
   };
 
   const handleVerifyOtp = async (e) => {
     e.preventDefault();
-    setLoadingVerify(true); // Show loading
+    setLoadingVerify(true);
     console.log("Verifying OTP...");
     try {
       await axios.post("http://localhost:5001/api/auth/signup/verify-otp", { email: formData.email, otp: formData.otp });
       setOtpVerified(true);
       toast.success("OTP Verified! Now set your password.");
-      setMessage("OTP Verified! Now set your password.");
       console.log("OTP Verified Successfully!");
     } catch (err) {
-      setMessage("OTP verification failed.");
+      toast.success("OTP verification failed.")
       console.error("OTP Verification Error:", err);
     }
     finally {
@@ -96,10 +93,11 @@ export default function Signup() {
           router.push("/auth/login");
         }, 2000);
       } else {
-        setMessage(res.data.message || "Signup failed.");
+        toast.success(res.data.message);
+        setMessage(res.data.message);
       }
     } catch (err) {
-      setMessage(err.response?.data?.message || "Signup failed.");
+      setMessage(err.response?.data?.message);
       console.error("Signup Error:", err);
     }
     finally {
