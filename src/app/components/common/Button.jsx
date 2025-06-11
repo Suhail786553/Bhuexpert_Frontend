@@ -9,7 +9,7 @@ const Button = ({ children, onClick, className = '', type = 'button' }) => {
       type={type}
       onClick={onClick}
       className={clsx(
-        "mt-6 px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-300 text-white rounded-full shadow-lg hover:shadow-xl transition-shadow text-lg font-semibold",
+        "mt-6 px-4 py-2 bg-[#0043c6] text-white rounded shadow-lg hover:shadow-xl  hover:bg-[#0031a1] text-md",
         className
       )}
     >

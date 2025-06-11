@@ -1,79 +1,151 @@
 "use client";
 import React from "react";
-import { Typewriter } from "react-simple-typewriter";
 import Link from "next/link";
-import  Button  from "../common/Button";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation, Pagination, Autoplay, Parallax } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import { FaBolt, FaBuilding,FaHome } from "react-icons/fa";
 
-const Header = () => {
+/*
+  👉 HOW TO USE
+  1. Place the background images (elevator shots) in /public/images.
+  2. Import and drop <ElevatorHeroCarousel /> inside your page or layout.
+  3. Ensure the global stylesheet (e.g. tailwind.css) includes the Swiper CSS imports above or place them in _app.tsx.
+  4. Install deps:
+     npm i swiper react-icons
+*/
+
+// -----------------------------------------------------------------------------
+// SLIDE DATA ------------------------------------------------------------------
+// -----------------------------------------------------------------------------
+
+const slides = [
+  {
+    id: 1,
+    title: "Rope & Chain Hoists",
+    description:
+      "High‑end rope and chain hoists with planetary gearboxes and life‑lubricated bearings—available with disc‑brake or tapered motors.",
+    cta: "Explore Hoists",
+    href: "/products#hoists",
+    icon: <FaBolt className="text-white text-3xl" />,
+    image:
+      "https://ele-spec.com/wp-content/uploads/2021/12/Rope-Wire-Hoists.jpg",
+  },
+  {
+    id: 2,
+    title: "Custom Goods Lifts",
+    description:
+      "Bespoke goods lifts crafted in‑house with optional trims and configurations, proven across multiple commercial installations.",
+    cta: "View Goods Lifts",
+    href: "/products#goods-lift",
+    icon: <FaBuilding className="text-white text-3xl" />,
+    image:
+      "https://ele-spec.com/wp-content/uploads/2021/12/goods-lift.jpg",
+  },
+  {
+    id: 3,
+    title: "Overhead Bridge Cranes",
+    description:
+      "Robust overhead cranes for warehouses and workshops, customizable with electric hoists, hooks, magnets—available under top brands.",
+    cta: "Discover Cranes",
+    href: "/products#overhead-crane",
+    icon: <FaBuilding className="text-white text-3xl" />,
+    image:
+      "https://ele-spec.com/wp-content/uploads/2021/12/ASF-OH-Crane-worker-1024x977.jpeg",
+  },
+  {
+    id: 4,
+    title: "Homelifts & Stairlifts",
+    description:
+      "Compact homelifts for the elderly and wheelchair lifts for staircases—designed for accessibility and easy home installation.",
+    cta: "See Home Lifts",
+    href: "/products#home-lift",
+    icon: <FaHome className="text-white text-3xl" />,
+    image:
+      "https://ele-spec.com/wp-content/uploads/2021/12/home-lift1.jpg",
+  },
+  {
+    id: 5,
+    title: "Pool Lifts",
+    description:
+      "Easy‑to‑use, CE‑certified hydraulic pool lifts that allow safe independent access to swimming pools with minimal setup.",
+    cta: "Shop Pool Lifts",
+    href: "/products#pool-lift",
+    icon: <FaBolt className="text-white text-3xl" />,
+    image:
+      "https://ele-spec.com/wp-content/uploads/2023/01/Pool-lifts.jpg",
+  },
+];
+
+// -----------------------------------------------------------------------------
+// COMPONENT -------------------------------------------------------------------
+// -----------------------------------------------------------------------------
+
+const ElevatorHeroCarousel = () => {
   return (
-    <header className="relative flex flex-col lg:flex-row items-center justify-between px-8 lg:px-36 lg:py-24 overflow-hidden">
-      {/* Large Background SVG */}
-      <div className="absolute inset-0 -z-20">
-        <img
-          src="https://landingsite-static-web-images.s3.us-east-2.amazonaws.com/template10/green-curve-shape.svg"
-          alt="Green Curve Shape"
-          className="absolute bottom-32 left-80 w-24 h-auto"
-        />
-      </div>
-      {/* Small Decorative SVG Elements */}
-      <svg
-        className="absolute top-12 left-40 w-12 h-12 text-blue-400 -z-10 animate-spin"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
+    <section className="relative h-screen w-full overflow-hidden">
+      <Swiper
+        modules={[Navigation, Pagination, Autoplay, Parallax]}
+        navigation={{ nextEl: ".hero-next", prevEl: ".hero-prev" }}
+        loop
+        speed={1200}
+        parallax
+        autoplay={{ delay: 7000, disableOnInteraction: false }}
+        pagination={{ clickable: true }}
+        className="h-full"
       >
-        <path d="M12 2L2 12h10v10l10-10H12z"></path>
-      </svg>
-
-      {/* Text Section */}
-      <div className="text-center lg:mb-12 lg:text-left lg:w-1/2 z-10">
-        <h1 className="text-4xl lg:text-5xl font-bold text-black leading-[1.4] lg:leading-[1.4]">
-          Empower Your Future With Real-World Experience{" "}
-          <span className="bg-gradient-to-r from-blue-600 to-blue-300 bg-clip-text text-transparent">
-            <Typewriter
-              words={["At AtlanAI"]}
-              loop={0}
-              cursor
-              cursorStyle="|"
-              typeSpeed={80}
-              deleteSpeed={50}
-              delaySpeed={1000}
+        {slides.map(({ id, title, description, cta, href, image }) => (
+          <SwiperSlide key={id}>
+            {/* Background ----------------------------------------------------------------- */}
+            <div
+              className="absolute inset-0 bg-cover bg-center"
+              style={{ backgroundImage: `url(${image})` }}
+              data-swiper-parallax="-20%"
             />
-          </span>
-        </h1>
-        <p className="mt-4 text-gray-600 text-lg">
-          Transform your academic learning into practical skills through live industry projects guided by Tier 1 mentors. Gain invaluable insights
-          <br />
-          and experience that sets you apart in the competitive job market.
-        </p>
-        <Link href="/apply">
-      <Button>
-        Get Started Today
-      </Button>
-      </Link>
-      </div>
 
-      {/* Images Section */}
-      <div className="relative flex gap-4 lg:gap-6 mt-8 lg:mb-32 lg:w-1/2 justify-center lg:ml-24 z-10">
-        <div className="relative w-48 lg:w-60 h-60 lg:h-72 rounded-2xl overflow-hidden shadow-xl hover:transform hover:scale-105 transition-transform">
-          <img
-            src="https://imagedelivery.net/xaKlCos5cTg_1RWzIu_h-A/38590b1b-96dd-46d8-5856-ff8fdb6ec100/public"
-            alt="Uploaded Reference Image"
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <div className="relative w-48 lg:w-60 h-60 lg:h-72 rounded-2xl overflow-hidden shadow-xl hover:transform hover:scale-105 transition-transform">
-          <img
-            src="https://www.codealpha.tech/img/hero-banner-2.jpg"
-            alt="Developer"
-            className="w-full h-full object-cover"
-          />
-        </div>
-      </div>
-    </header>
+            {/* Dark gradient overlay ------------------------------------------------------- */}
+            <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent" />
+
+            {/* Content --------------------------------------------------------------------- */}
+            <div className="relative z-10 h-full container mx-auto px-6 flex flex-col justify-center">
+              <h2
+                className="text-4xl lg:pl-24 md:text-6xl font-extrabold leading-tight text-white max-w-xl"
+                data-swiper-parallax="-300"
+              >
+                {title}
+              </h2>
+
+              <p
+                className="mt-4 lg:pl-24 text-lg md:text-xl max-w-lg text-gray-200"
+                data-swiper-parallax="-200"
+              >
+                {description}
+              </p>
+
+              <Link
+                href={href}
+                className="mt-8 lg:ml-24 inline-block bg-red-600 hover:bg-red-700 transition rounded rounded-xl w-1/2 lg:w-1/6 px-8 py-3 font-medium text-white"
+                data-swiper-parallax="-100"
+              >
+                {cta}
+              </Link>
+            </div>
+          </SwiperSlide>
+        ))}
+
+        {/* Navigation buttons ------------------------------------------------------------ */}
+        <button className="hero-prev absolute left-4 top-1/2 z-20 -translate-y-1/2 bg-black/40 hover:bg-black/60 backdrop-blur rounded-full p-3">
+          <FaChevronLeft className="h-5 w-5 text-white" />
+        </button>
+        <button className="hero-next absolute right-4 top-1/2 z-20 -translate-y-1/2 bg-black/40 hover:bg-black/60 backdrop-blur rounded-full p-3">
+          <FaChevronRight className="h-5 w-5 text-white" />
+        </button>
+      </Swiper>
+    </section>
   );
 };
 
-export default Header;
+export default ElevatorHeroCarousel;

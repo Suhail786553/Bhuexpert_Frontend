@@ -1,72 +1,84 @@
-import { Facebook, Instagram, Youtube, Linkedin } from "lucide-react";
+"use client";
+
+import { FaFacebookF, FaTwitter, FaYoutube, FaTiktok, FaPhoneAlt, FaEnvelope, FaBuilding } from "react-icons/fa";
+import React from "react";
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-white py-12 px-6">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-        {/* Left Section */}
-        <div className="w-full">
-          <h2 className="text-2xl font-bold mb-3">Join the AtlanAI Internship</h2>
-          <p className="text-gray-400 mb-4">
-            Let's make something great together. We are trusted by over 70,000+ interns.
-            Join CodeClause internship and grow your career.
-          </p>
-          <button className="bg-white text-gray-900 px-6 py-2 rounded-full font-semibold">
-            Join Us
+    <footer className="bg-[#0033a1] text-white py-12 px-6 md:px-12 lg:px-20">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+
+        {/* Logo and Contact */}
+        <div className="space-y-4">
+          <h1 className="text-2xl font-extrabold text-red-600">ELE-SPEC ELEVATOR</h1>
+          <p className="text-sm text-red-200">エレスペック</p>
+          <div className="flex items-center gap-3">
+            <FaPhoneAlt className="text-white" />
+            <div>
+              <p className="text-sm">Call Us</p>
+              <p className="font-semibold text-white">+230 5728 2090</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <FaEnvelope className="text-white" />
+            <div>
+              <p className="text-sm">Email</p>
+              <p className="font-semibold text-white">elespecltd@gmail.com</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Contact Info */}
+        <div className="space-y-4">
+          <h3 className="text-xl font-bold">Contact Info</h3>
+          <div className="flex items-start gap-3">
+            <FaBuilding className="text-white mt-1" />
+            <div>
+              {/* <p className="font-semibold">HQ</p> */}
+              <p className="text-sm">11-13 Farquhar <br />St. Port Louis</p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <FaBuilding className="text-white mt-1" />
+            <div>
+              <p className="font-semibold">Branch</p>
+              <p className="text-sm">6A, Level 1, Block 2 Worldwide Business Centre<br />Jalan Tinju 13/50 40000 Shah Alam, Selangor</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Our Products */}
+        <div className="space-y-4">
+          <h3 className="text-xl font-bold">Our Product</h3>
+          <ul className="space-y-1 text-sm">
+            <li>Lifting Hoist</li>
+            <li>Good Lift</li>
+            <li>Overhead Crane</li>
+            <li>Aluminum Alloy Shaft</li>
+            <li>Platform Villa Elevator</li>
+          </ul>
+        </div>
+
+        {/* Newsletter Signup */}
+        <div className="space-y-4">
+          <h3 className="text-xl font-bold">Newsletter Signup</h3>
+          <input
+            type="email"
+            placeholder="Email"
+            className="w-full p-3 rounded text-black"
+          />
+          <button className="w-full py-2 bg-red-600 hover:bg-red-700 rounded font-semibold">
+            Submit
           </button>
-        </div>
-
-        {/* Middle Section */}
-        <div className="w-full flex justify-between text-gray-300 lg:ml-12">
-          <div>
-            <h3 className="font-bold text-lg mb-3">Need Help?</h3>
-            <ul className="space-y-2">
-              <li><a href="/contact" className="hover:text-white">Contact</a></li>
-              <li><a href="/apply" className="hover:text-white">Apply Now</a></li>
-              <li><a href="/terms" className="hover:text-white">Terms of Use</a></li>
-              <li><a href="/privacy" className="hover:text-white">Privacy Policy</a></li>
-              <li><a href="/refund" className="hover:text-white">Refund Policy</a></li>
-            </ul>
+          <p className="text-sm text-gray-100">
+            Sign up to our monthly newsletter for useful articles, tips and tricks.
+          </p>
+          <div className="flex gap-4 text-xl mt-2">
+            <FaFacebookF />
+            <FaTwitter />
+            <FaYoutube />
+            <FaTiktok />
           </div>
-          <div>
-            <h3 className="font-bold text-lg mb-3">Learn More</h3>
-            <ul className="space-y-2">
-              <li><a href="/about" className="hover:text-white">About Us</a></li>
-              <li><a href="/top-achievers" className="hover:text-white">Top Achievers</a></li>
-              <li><a href="/collab-mou" className="hover:text-white">Collab & MOU</a></li>
-              <li><a href="/internship-benefits" className="hover:text-white">Why AtlanAI Internship?</a></li>
-              <li><a href="/be-a-speaker" className="hover:text-white">Be a Speaker</a></li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Right Section */}
-        <div className="w-full text-gray-300 lg:ml-24">
-          <h3 className="font-bold text-lg mb-3">Get in Touch</h3>
-          <p>403, Lane A-5, Kalashri Bungalow</p>
-          <p className="mt-2">internship@AtlanAI.com</p>
-          <p>+91 8090323243</p>
-        </div>
-      </div>
-
-      {/* Social Icons */}
-      <div className="flex flex-col md:flex-row items-center justify-center lg:gap-24 border-t border-gray-700 mt-6 pt-4">
-        <p className="text-gray-400 text-sm text-center">
-          © 2025 AtlanAI. All rights reserved.
-        </p>
-        <div className="flex space-x-4 mt-4 md:mt-0">
-          <a href="#" className="bg-gray-700 p-2 rounded-full hover:bg-gray-600">
-            <Facebook className="w-6 h-6 text-white" />
-          </a>
-          <a href="#" className="bg-gray-700 p-2 rounded-full hover:bg-gray-600">
-            <Instagram className="w-6 h-6 text-white" />
-          </a>
-          <a href="#" className="bg-gray-700 p-2 rounded-full hover:bg-gray-600">
-            <Linkedin className="w-6 h-6 text-white" />
-          </a>
-          <a href="#" className="bg-gray-700 p-2 rounded-full hover:bg-gray-600">
-            <Youtube className="w-6 h-6 text-white" />
-          </a>
         </div>
       </div>
     </footer>

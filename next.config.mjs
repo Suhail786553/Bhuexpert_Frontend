@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     images: {
-      domains: ["www.codealpha.tech", "images.unsplash.com"],
+      domains: ["www.codealpha.tech", "images.unsplash.com","aoyamalifts.com.my","ele-spec.com"],
       remotePatterns: [
         {
           protocol: "https",
