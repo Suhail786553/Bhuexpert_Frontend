@@ -10,7 +10,7 @@ export default function Footer() {
 
         {/* Logo and Contact */}
         <div className="space-y-4">
-          <h1 className="text-2xl font-extrabold text-red-600">ELE-SPEC ELEVATOR</h1>
+          <h1 className="text-2xl font-extrabold text-red-600">ELE-SPEC</h1>
           <p className="text-sm text-red-200">エレスペック</p>
           <div className="flex items-center gap-3">
             <FaPhoneAlt className="text-white" />
