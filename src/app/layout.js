@@ -1,15 +1,15 @@
 /* eslint-disable @next/next/no-sync-scripts */
 import "./styles/globals.css";
-import Navbar from "./components/common/Navbar";
-import Footer from './components/common/Footer';
+// import Navbar from "./components/common/Navbar";
+// import Footer from './components/common/Footer';
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        <Navbar />
+        {/* <Navbar /> */}
         <main>{children}</main>
-        <Footer/>
+        {/* <Footer/> */}
       <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.esm.js"></script>
       <script nomodule src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.js"></script>
       </body>
